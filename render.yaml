@@ -1,0 +1,17 @@
+services:
+  - type: web                 # bepul rejada "worker" yo'q, shuning uchun web
+    name: musicbot
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKENS       # vergul bilan: token1,token2
+        sync: false
+      - key: ADMIN_IDS        # sizning Telegram ID raqamingiz
+        sync: false
+      - key: SOURCES
+        value: youtube,soundcloud,audius,deezer
+      - key: YT_COOKIES       # ixtiyoriy: cookies.txt ning butun matni
+        sync: false
+      - key: SHOW_ERRORS
+        value: "0"
